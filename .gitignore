@@ -1,0 +1,20 @@
+# Compiled binary
+monitor
+network-monitor
+
+# Runtime data — never commit live DB or logs
+*.db
+*.log
+
+# Config with real credentials — commit config.example.yaml instead
+config.yaml
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Kiro spec/IDE files (optional — remove this line if you want specs in the repo)
+.kiro/

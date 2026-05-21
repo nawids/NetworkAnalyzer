@@ -1,0 +1,44 @@
+probe_interval_minutes: 1
+latency_target_host: "8.8.8.8"
+retention_days: 900
+dashboard_port: 8080
+alert_cooldown_minutes: 60
+
+endpoints:
+  # Download endpoints — rotated round-robin, one per probe
+  - url: "https://speed.cloudflare.com/__down?bytes=10000000"
+    method: download
+  - url: "https://proof.ovh.net/files/10Mb.dat"
+    method: download
+  - url: "https://speedtest.tele2.net/10MB.zip"
+    method: download
+  - url: "https://ash-speed.hetzner.com/10MB.bin"
+    method: download
+  - url: "https://bouygues.testdebit.info/10M/10M.iso"
+    method: download
+
+  # Upload endpoints — rotated round-robin, one per probe
+  - url: "https://speed.cloudflare.com/__up"
+    method: upload
+  - url: "https://httpbin.org/post"
+    method: upload
+  - url: "https://postman-echo.com/post"
+    method: upload
+  - url: "https://httpbun.com/post"
+    method: upload
+  - url: "https://httpbingo.org/post"
+    method: upload
+
+thresholds:
+  download_mbps:
+    value: 10.0
+    enabled: false
+  upload_mbps:
+    value: 5.0
+    enabled: false
+  latency_ms:
+    value: 200.0
+    enabled: false
+  packet_loss_pct:
+    value: 5.0
+    enabled: false
