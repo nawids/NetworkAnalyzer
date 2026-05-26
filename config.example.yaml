@@ -6,15 +6,16 @@ alert_cooldown_minutes: 60
 
 endpoints:
   # Download endpoints — rotated round-robin, one per probe
+  # All verified reachable from macOS (tested May 2026)
   - url: "https://speed.cloudflare.com/__down?bytes=10000000"
     method: download
   - url: "https://proof.ovh.net/files/10Mb.dat"
     method: download
-  - url: "https://speedtest.tele2.net/10MB.zip"
+  - url: "https://speedtest.london.linode.com/100MB-london.bin"
     method: download
-  - url: "https://ash-speed.hetzner.com/10MB.bin"
+  - url: "https://lon-gb-ping.vultr.com/vultr.com.100MB.bin"
     method: download
-  - url: "https://bouygues.testdebit.info/10M/10M.iso"
+  - url: "https://ams-nl-ping.vultr.com/vultr.com.100MB.bin"
     method: download
 
   # Upload endpoints — rotated round-robin, one per probe
